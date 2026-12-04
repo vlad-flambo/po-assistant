@@ -118,6 +118,31 @@ def test_unknown_export_or_garbage_is_fatal(env):
     assert "export inconnu" in handoff.check(bad).fatal
 
 
+
+def test_reset_sets_pending_handoffs_aside(env, monkeypatch):
+    """Après « Réinitialiser », un pack resté dans to-do/ ne doit pas bloquer l'import (« export inconnu »)."""
+    from po_assist import config
+    monkeypatch.setattr(config, "WORKSPACE", env / "workspace")
+    res = write_results(handoff.export("analyse"))
+    pack = res.with_name(res.name.replace(".results.json", ".pack.json"))
+    config.reset_workspace()
+    problems = env / "handoff" / "problems"
+    assert not list((env / "handoff" / "to-do").iterdir())
+    assert (problems / pack.name).exists() and (problems / res.name).exists()
+    assert "Réinitialiser" in (problems / f"{res.stem}.txt").read_text()
+
+
+def test_unknown_export_is_filed_into_problems(env):
+    todo = env / "handoff" / "to-do"
+    todo.mkdir(parents=True)
+    stale = todo / "E-old-redaction.results.json"
+    stale.write_text(json.dumps({"schema": "po-assist.results.v1", "export_id": "E-old-redaction", "pack": "redaction", "results": []}))
+    (todo / "E-old-redaction.pack.json").write_text("{}")
+    pv = handoff.check(stale)
+    handoff._file_away(pv)
+    assert not list(todo.iterdir())
+    assert "export inconnu" in (env / "handoff" / "problems" / "E-old-redaction.results.txt").read_text()
+
 # Critère 4
 def test_reimport_is_a_no_op(env):
     res = write_results(handoff.export("analyse"))

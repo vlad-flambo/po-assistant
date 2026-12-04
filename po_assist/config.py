@@ -42,7 +42,25 @@ def handoff_dir() -> Path:
 
 
 def reset_workspace() -> None:
-    """Repart de l'état initial : copie neuve de Linear, base de travail vide (les fichiers d'échange restent)."""
+    """Repart de l'état initial : copie neuve de Linear, base de travail vide.
+
+    Les fichiers d'échange déjà rangés (done/, problems/) restent. Ceux encore dans to-do/ sont mis de côté dans
+    problems/ : la base neuve ne connaît plus leurs exports, l'import les refuserait (« export inconnu »).
+    """
     for p in (WORKSPACE / "linear.db", WORKSPACE / "po_assist.db"):
         p.unlink(missing_ok=True)
     linear_db()
+    _set_aside_pending_handoffs()
+
+
+def _set_aside_pending_handoffs() -> None:
+    todo, problems = handoff_dir() / "to-do", handoff_dir() / "problems"
+    pending = sorted(f for f in todo.glob("*.json")) if todo.exists() else []
+    if not pending:
+        return
+    problems.mkdir(parents=True, exist_ok=True)
+    for f in pending:
+        shutil.move(str(f), problems / f.name)
+        if f.name.endswith(".results.json"):
+            (problems / f"{f.name[:-len('.json')]}.txt").write_text(
+                "Mis de côté par « Réinitialiser » : l'export n'existe plus dans la base de travail.\n", encoding="utf-8")
