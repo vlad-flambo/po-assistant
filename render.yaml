@@ -1,0 +1,24 @@
+# Déploiement de PO Assist sur Render (Blueprint) : https://render.com/docs/blueprint-spec
+# Render > New > Blueprint, puis choisir ce dépôt. Les clés API se saisissent dans le tableau de bord.
+services:
+  - type: web
+    name: po-assist
+    runtime: python
+    plan: free
+    branch: main
+    autoDeploy: true
+    buildCommand: pip install uv && uv sync --frozen --no-dev
+    startCommand: >-
+      uv run --no-sync streamlit run app.py
+      --server.port $PORT
+      --server.address 0.0.0.0
+      --server.headless true
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.11
+      # Facultatives : sans clé, l'application reste utilisable en mode démo.
+      - key: MISTRAL_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
