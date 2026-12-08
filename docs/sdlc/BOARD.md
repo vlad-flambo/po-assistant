@@ -1,6 +1,6 @@
 # Cycle board
 
-Generated 2026-12-03 17:27 by the ai-sdlc skill from `cycles/*/`. Do not edit by hand: change the cycle's files and run the script again.
+Generated 2026-12-08 17:22 by the ai-sdlc skill from `cycles/*/`. Do not edit by hand: change the cycle's files and run the script again.
 
 Stages: `x` done, `o` in progress, `-` up next, `.` later, `~` dismissed.
 
@@ -22,15 +22,15 @@ Stages: `x` done, `o` in progress, `-` up next, `.` later, `~` dismissed.
 | # | Cycle | Imp. | Now | Intent | Spec | Plan | Build | Verify | Learn | Criteria | Touched |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 001 | Jeu de données synthétique | 5/5 | Closed | x | x | x | x | x | x | 12/12 | 2026-11-22 |
-| 002 | Socle agent : hand-off par fichiers et faux connecteur Linear | 5/5 | Closed | x | x | x | x | x | x | 7/7 | 2026-11-22 |
-| 003 | Bloc A comprendre les feedbacks | 4/5 | Closed | x | x | x | x | x | x | 5/5 | 2026-11-22 |
-| 004 | Bloc B arbitrer la priorisation | 4/5 | Closed | x | x | x | x | x | x | 4/4 | 2026-11-22 |
-| 005 | Bloc C formaliser les user stories | 4/5 | Closed | x | x | x | x | x | x | 4/4 | 2026-11-22 |
-| 006 | Interface web du PO | 4/5 | Closed | x | x | x | x | x | x | 3/3 | 2026-11-22 |
+| 002 | Socle agent : hand-off par fichiers et faux connecteur Linear | 5/5 | Closed | x | x | x | x | x | x | 7/7 | 2026-11-23 |
+| 003 | Bloc A comprendre les feedbacks | 4/5 | Closed | x | x | x | x | x | x | 5/5 | 2026-11-23 |
+| 004 | Bloc B arbitrer la priorisation | 4/5 | Closed | x | x | x | x | x | x | 4/4 | 2026-11-23 |
+| 005 | Bloc C formaliser les user stories | 4/5 | Closed | x | x | x | x | x | x | 4/4 | 2026-11-23 |
+| 006 | Interface web du PO | 4/5 | Closed | x | x | x | x | x | x | 3/3 | 2026-11-23 |
 | 007 | Restitution documentation et démo | 5/5 | Intent | o | . | . | . | . | . |  | 2026-11-22 |
-| 008 | Lanceur Mac (port 8007) | 3/5 | Closed | x | x | x | x | x | x | 8/8 | 2026-11-22 |
-| 009 | Mode démo | 4/5 | Closed | x | x | x | x | x | x | 8/8 | 2026-11-22 |
-| 010 | Option API | 3/5 | Closed | x | x | x | x | x | x | 8/10 | 2026-11-22 |
-| 011 | Guide utilisateur | 4/5 | Closed | x | x | x | x | x | x | 6/6 | 2026-11-22 |
-| 012 | API par défaut, skill en repli | 4/5 | Closed | x | x | x | x | x | x | 6/6 | 2026-11-22 |
+| 008 | Lanceur Mac (port 8007) | 3/5 | Closed | x | x | x | x | x | x | 8/8 | 2026-11-23 |
+| 009 | Mode démo | 4/5 | Closed | x | x | x | x | x | x | 8/8 | 2026-11-23 |
+| 010 | Option API | 3/5 | Closed | x | x | x | x | x | x | 8/10 | 2026-11-23 |
+| 011 | Guide utilisateur | 4/5 | Closed | x | x | x | x | x | x | 6/6 | 2026-11-23 |
+| 012 | API par défaut, skill en repli | 4/5 | Closed | x | x | x | x | x | x | 6/6 | 2026-11-23 |
 | 013 | Moteur API Mistral | 4/5 | Closed | x | x | x | x | x | x | 8/8 | 2026-11-22 |

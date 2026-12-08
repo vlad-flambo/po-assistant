@@ -7,7 +7,7 @@ What the ai-sdlc skill needs to know about this repository. Everything in the sk
 | **Owner** | Vlad (VP Customer Operations), decides at every gate |
 | **Run Python / scripts with** | `uv run python` for project code (uv 0.13.9 via Homebrew on the Mac since 2026-11-22); `python3` (3.13) for the ai-sdlc scripts |
 | **Shell** | zsh on macOS (Vlad's Mac, since the 2026-11-21 account migration) or bash in a Linux cloud container (Claude Code sessions; no access to `api.mistral.ai` there) |
-| **Tests** | `uv run pytest` (71 tests verts au 2026-11-22) |
+| **Tests** | `uv run pytest` (73 tests verts au 2026-12-08) |
 | **Secrets live in** | `MISTRAL_API_KEY` (modèle par défaut, décision 013-D1) ou `ANTHROPIC_API_KEY` dans un `.env` non versionné à la racine (chargé par le lanceur Mac). Jamais dans le dépôt ni affichée par l'application. Moteur par défaut : l'API (décision 012-D1, 2026-11-17), le skill Claude Code en repli |
 | **Hosts and irreversible actions** | No hosted service. The GitHub repo `vlad-flambo/po-assistant` is **public**: nothing personal or confidential goes in it (saxobeat internal docs removed 2026-11-22). Cloud sessions push to their own `claude/…` branch, merged into `main` by Vlad. No real Linear API call, ever (the integration is simulated) |
 | **Project memory / status note** | `docs/sdlc/BOARD.md` + `docs/journal.md` (process log for the jury, see cycle 007) |
