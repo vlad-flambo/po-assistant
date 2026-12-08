@@ -167,6 +167,10 @@ def page_agent():
     pv = handoff.check(f, linear=linear, store=store)
     if pv.fatal or pv.already_imported:
         st.warning(pv.summary())
+        if pv.fatal and f.parent.resolve() == todo.resolve() and st.button(
+                "Ranger dans `handoff/problems/`", help="Déplace ce fichier (et son pack) hors de to-do/, avec une note."):
+            handoff._file_away(pv)
+            st.rerun()
         return
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Prêts", len(pv.accepted))
