@@ -14,7 +14,7 @@ What the ai-sdlc skill needs to know about this repository. Everything in the sk
 | **Stack** | not on house-stack (no house-stack skill in this environment). Python, SQLite (tier 1, file committed to the repo), API par défaut : Mistral (HTTP direct, httpx2) ou Claude (SDK anthropic) selon le modèle, skill Claude Code en repli via échange de fichiers, interface Streamlit |
 | **Product docs that a cycle updates** | `README.md`, `docs/guide-utilisateur.md`, `docs/demarche.md` (technical choices), `docs/presentation.md` (+ `docs/presentation/` deck), `docs/journal.md` |
 | **Board data folder** | `docs/sdlc/board-data` (gitignored) |
-| **Live board** | none yet: `BOARD.md` is the board until one is created |
+| **Live board** | https://claude.ai/artifact/429H69EQ9WonNTKaxukU5M (private Dashboard artifact, created 2026-12-03; refresh per the skill's `reference/board.md`) |
 | **Commit / push rules** | commit only our own paths; `main` is the reference branch (Vlad, 2026-11-16); cloud sessions work on their assigned branch and Vlad merges |
 
 ## Notes for this project
